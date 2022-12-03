@@ -1,1 +1,1 @@
-[Home](https://github.com/Crequency/KitX/wiki)
+[Home -> Select Language](https://github.com/Crequency/KitX/wiki)
