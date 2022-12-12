@@ -29,3 +29,17 @@ UTools 不是已经解决了一些问题而且有较好的生态了嘛?
 由 KitX Dashboard (也就是仪表盘, 是用户实际面对的带 UI 程序), 管理插件与加载器, 并提供一切与用户交互的入口, 再由仪表盘负责调度.  
 仪表盘管理 Loaders , Loader 管理插件.  
 同处一个网络中的设备, 可以通过 UDP 组播互相发现, 并依此建立仪表盘之间的网络, 使得不同设备之间连接起来.  
+
+## 启动流程
+1. 启动仪表盘
+2. 用户选择启动插件A
+3. 仪表盘根据插件A的 PluginStruct.json 中的 RootStartupFileName 字段以及 LoaderStruct.json 中的 LoaderName 字段拼凑启动命令  
+   根据 Config.json 中 Loaders.InstallPath 得到加载器安装路径, LoaderName 拼凑可执行文件名称来启动 Loader  
+   传入参数格式为: `--load {file} --connect {address}:{port}`  
+   其中,  
+   1. `{file}` 为插件根启动文件的绝对路径  
+   2. `{address}` 为当前仪表盘与插件连接的地址 (目前为内网 IPv4 地址)  
+   3. `{port}` 为当前仪表盘通讯服务器的服务端口  
+4. Loader 启动后与仪表盘建立 Socket 连接, 通过 --connect 参数后指定的地址与端口  
+   启动后 Loader 向仪表盘发送一个文本, 格式为: `PluginStruct: {ps}`, 其中 `{ps}` 为 json 序列化的 PluginStruct 对象
+
