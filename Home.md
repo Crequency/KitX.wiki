@@ -1,5 +1,3 @@
-New docs site available!
+New [docs site](https://docs.catrol.cn/apps/kitx) available!
 
-Visit at https://crequency.github.io/KitX-Docs/
-
-1. [zh-cn - 简体中文](https://github.com/Crequency/KitX/wiki/0.-%E4%B8%BB%E9%A1%B5)
+Visit at https://docs.catrol.cn/apps/kitx
